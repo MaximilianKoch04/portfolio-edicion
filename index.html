@@ -1,88 +1,359 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-AR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#000000">
-  <meta name="description" content="Maximiliano Koch, editor de video. Edición de videos cortos, contenido para redes y marca personal. Trabajos seleccionados y contacto.">
+  <meta name="theme-color" content="#131113">
+  <meta name="description" content="Maximiliano Koch, editor de video. Reels, clips para redes y contenido para marcas y creadores. Mirá mis trabajos y conocé mis paquetes.">
   <title>Maximiliano Koch · Editor de video</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='black'/%3E%3Cpath fill='white' d='M5 8h4v16H5zm4 4h4v4H9zm4 4h4v4h-4zm4-4h4v4h-4zm4-4h4v16h-4'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=paquetes-1">
-  <script src="script.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+:root {
+  color-scheme: dark;
+  --bg: #131113;
+  --panel: #1d191c;
+  --text: #faf2ec;
+  --muted: #c2b2b7;
+  --accent: #ffa88c;
+  --border: #3c3035;
+  --mono: ui-monospace, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.6 "DM Sans", system-ui, sans-serif; }
+h1, h2, h3, strong { font-family: Manrope, system-ui, sans-serif; }
+h1, h2, h3, p, figure, ul { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+em { color: var(--accent); font-style: normal; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.wrap { width: min(1180px, calc(100% - 6rem)); margin-inline: auto; }
+.skip { position: fixed; z-index: 4; top: .5rem; left: .5rem; padding: .75rem; background: var(--panel); transform: translateY(-160%); }
+.skip:focus { transform: none; }
+.header { position: sticky; top: 0; z-index: 2; background: rgba(19,17,19,.94); border-bottom: 1px solid var(--border); backdrop-filter: blur(16px); }
+.header-inner { min-height: 72px; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.brand { display: inline-flex; align-items: center; gap: .7rem; font-weight: 700; white-space: nowrap; }
+.monogram { display: grid; place-items: center; width: 39px; height: 37px; color: #211519; background: var(--accent); border-radius: 10px; font: 800 .95rem Manrope, sans-serif; letter-spacing: -.07em; }
+nav { display: flex; gap: clamp(.8rem, 2.6vw, 2.05rem); color: var(--muted); }
+nav a:hover, .footer a:hover, .email:hover { color: var(--accent); }
+.button { display: inline-flex; min-height: 45px; align-items: center; justify-content: center; padding: .65rem 1.05rem; border: 1px solid var(--border); border-radius: 9px; background: #241e22; color: var(--text); cursor: pointer; font-size: .94rem; font-weight: 700; text-align: center; transition: background .18s, border-color .18s; }
+.button:hover { border-color: var(--accent); }
+.button-primary { background: var(--accent); color: #271612; border-color: var(--accent); }
+.button-primary:hover { background: #ffc5b1; }
+.hero { border-bottom: 1px solid var(--border); background: radial-gradient(ellipse at 75% 50%, #67362e42, transparent 55%), linear-gradient(to right, #c2908811 1px, transparent 1px), linear-gradient(to bottom, #c2908811 1px, transparent 1px); background-size: auto, 48px 48px, 48px 48px; }
+.hero-inner { min-height: 610px; display: grid; grid-template-columns: 1.08fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-block: 4.2rem; }
+.eyebrow, .label, .studio-bar { color: var(--accent); font: 600 .79rem/1.4 var(--mono); letter-spacing: .075em; text-transform: uppercase; }
+.hero .eyebrow { display: inline-flex; align-items: center; gap: .65rem; padding: .4rem .7rem; border: 1px solid #634339; border-radius: 100px; background: #21191c; }
+.hero .eyebrow span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+h1 { margin-block: 1.05rem 1.15rem; font-size: clamp(3.2rem, 6.7vw, 6.35rem); line-height: .99; letter-spacing: -.072em; word-spacing: .045em; font-weight: 800; }
+.hero-description { color: var(--muted); max-width: 32rem; font-size: clamp(1rem, 1.6vw, 1.2rem); }
+.actions { display: flex; gap: .7rem; flex-wrap: wrap; margin-block: 1.65rem 1.25rem; }
+.actions .button { min-height: 50px; padding-inline: 1.3rem; }
+.platforms { display: flex; flex-wrap: wrap; gap: .5rem 1.1rem; color: var(--muted); list-style: none; padding: 0; font: .78rem/1.5 var(--mono); }
+.platforms li + li::before { content: "/"; color: var(--accent); margin-right: 1.1rem; }
+.studio { width: 100%; max-width: 510px; justify-self: end; overflow: hidden; border: 1px solid #634439; border-radius: 17px; background: #1b171a; box-shadow: 0 22px 80px #0806078a; }
+.studio-bar { display: flex; justify-content: space-between; gap: .5rem; padding: .95rem 1rem; border-bottom: 1px solid var(--border); }
+.studio-bar span + span { color: var(--muted); }
+.stage { position: relative; isolation: isolate; min-height: 310px; display: flex; align-items: center; justify-content: flex-end; padding: 1rem 14% 1rem 1rem; overflow: hidden; background: radial-gradient(ellipse at 70% 54%, #a5554385, transparent 65%), linear-gradient(135deg,#251c23,#140f15); }
+.stage::before { content: ""; position: absolute; z-index: -1; inset: 1rem; border: 1px solid #e6aa9a34; border-radius: 7px; background: repeating-linear-gradient(90deg, transparent 0 42px, #ffb2970b 42px 43px); }
+.stage-copy { margin-right: auto; align-self: flex-end; padding: 1.1rem .6rem 1.25rem 1rem; }
+.stage-copy .label { display: block; color: #efb9a6; letter-spacing: .02em; }
+.stage-copy strong { display: block; font-size: clamp(1.2rem, 2.7vw, 2.1rem); line-height: 1.25; letter-spacing: -.05em; }
+.hero-reel, .thumb { position: relative; display: grid; place-items: center; background: #241b21; overflow: hidden; }
+.hero-reel { width: clamp(125px, 16vw, 184px); aspect-ratio: 9 / 16; flex: none; border: 4px solid #170f17; border-radius: 19px; box-shadow: 0 0 0 1px #e6aa9a7d, 0 8px 35px #0b060bb5; }
+.hero-reel img, .thumb img { position: absolute; width: 100%; height: 100%; object-fit: cover; transition: transform .25s; }
+.hero-reel:hover img, .thumb:hover img { transform: scale(1.045); }
+.play-icon { position: relative; display: grid; place-items: center; width: 48px; aspect-ratio: 1; background: #150d17c9; border: 1px solid #fff9; border-radius: 50%; color: white; }
+.play-icon::before { content: ""; border-left: 11px solid currentColor; border-block: 7px solid transparent; margin-left: 3px; }
+.hero-reel:hover .play-icon, .thumb:hover .play-icon { background: var(--accent); color: #261612; border-color: var(--accent); }
+.timeline { position: relative; display: grid; gap: .33rem; padding: .5rem 1rem 1rem; border-top: 1px solid var(--border); }
+.timeline::after { content: ""; position: absolute; top: .5rem; bottom: .65rem; left: 41%; width: 1px; background: #ffb39c; }
+.ticks { height: 6px; opacity: .6; background: repeating-linear-gradient(90deg,#8b6874 0 1px, transparent 1px 12px); }
+.track { display: flex; gap: .24rem; }
+.track i { height: 13px; background: #a45e50; border-radius: 3px; flex: 2; }
+.track i:nth-child(even) { flex: 1.2; opacity: .65; }
+.track-audio i { height: 9px; background: repeating-linear-gradient(90deg,#8c6c83 0 2px,#543d51 2px 4px); }
+.section { padding-block: clamp(3.75rem, 7vw, 6rem); border-bottom: 1px solid var(--border); }
+.section-head { display: flex; align-items: end; justify-content: space-between; gap: 1rem 2.5rem; margin-bottom: 1.85rem; }
+.section-head > p { max-width: 29rem; color: var(--muted); }
+h2 { margin-top: .5rem; font-size: clamp(2.2rem, 4.4vw, 4rem); line-height: 1.06; letter-spacing: -.075em; font-weight: 800; }
+h3 { font-size: 1.2rem; line-height: 1.25; letter-spacing: -.035em; }
+.gallery { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .9rem; }
+.work-card, .service, .price-card { overflow: hidden; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); }
+.thumb { aspect-ratio: 9/14; }
+.thumb .play-icon { width: 42px; }
+.work-caption { padding: .85rem; }
+.work-caption .label { font-size: .72rem; letter-spacing: .025em; }
+.work-caption h3 { margin-top: .35rem; font-size: 1.06rem; }
+details { margin-top: 1rem; }
+summary { width: fit-content; cursor: pointer; font-weight: 700; padding: .7rem 0; color: var(--accent); }
+.more-work .gallery { margin-top: .75rem; }
+.gallery-note { margin-top: .7rem; color: var(--muted); }
+#edicion { background: #171417; }
+.services, .price-grid { display: grid; gap: .9rem; grid-template-columns: repeat(3, minmax(0,1fr)); }
+.service { padding: 1.4rem; }
+.service p, .about p:not(.eyebrow), .contact p:not(.eyebrow) { margin-top: .75rem; color: var(--muted); }
+.service-icon { width: 2.5rem; height: 2.5rem; display: grid; place-items: center; margin-bottom: 1rem; border: 1px solid #68463d; border-radius: 9px; color: var(--accent); background: #302126; }
+.service-icon::before { content: ""; width: 16px; height: 12px; border: 1.5px solid currentColor; border-radius: 2px; }
+.icon-cut::before { background: linear-gradient(120deg,transparent 45%, currentColor 46% 53%,transparent 54%); }
+.icon-frames::before { box-shadow: 3px -3px 0 -1px #302126,4px -4px currentColor; }
+.icon-captions::before { background: linear-gradient(currentColor,currentColor) center 4px/10px 1px no-repeat,linear-gradient(currentColor,currentColor) center 7px/7px 1px no-repeat; }
+.price-grid { grid-template-columns: repeat(4, minmax(0,1fr)); }
+.price-card { padding: 1.25rem; display: flex; flex-direction: column; }
+.price-card:nth-child(3) { border-color: #cb816d; background: linear-gradient(155deg,#302025,var(--panel) 65%); }
+.pack-count, .pack-each { color: var(--muted); font-size: .9rem; }
+.pack-count { margin-top: .35rem; min-height: 2.9em; }
+.pack-price { font: 800 2.25rem Manrope, sans-serif; margin-block: .35rem 0; letter-spacing: -.07em; }
+.pack-price span { font: 600 .85rem var(--mono); color: var(--accent); letter-spacing: 0; }
+.price-card ul { padding-left: 1.1rem; margin-block: .85rem 1.2rem; font-size: .95rem; }
+.price-card li + li { margin-top: .2rem; }
+.price-card li::marker { color: var(--accent); }
+.price-card .button { margin-top: auto; }
+.terms-inner { max-width: 54rem; color: var(--muted); padding-bottom: .5rem; }
+.terms-inner p + p { margin-top: .5rem; }
+.terms-inner strong { color: var(--text); }
+.about { display: grid; grid-template-columns: minmax(150px, 285px) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 6vw, 5rem); }
+.about p { max-width: 39rem; }
+.profile { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--border); border-radius: 15px; }
+.contact-panel { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: clamp(1.25rem, 4.5vw, 3.5rem); border: 1px solid #6d483e; border-radius: 17px; background: radial-gradient(ellipse at bottom right,#7843365c,transparent 72%),var(--panel); }
+.contact-actions { display: grid; gap: .6rem; text-align: center; }
+.email { text-decoration: underline; text-underline-offset: .2em; }
+.footer { display: flex; justify-content: space-between; gap: .8rem; padding-block: 1.1rem; color: var(--muted); font-size: .87rem; }
+.player { width: min(495px, calc(100% - 1.5rem)); max-height: calc(100dvh - 1.5rem); padding: .9rem; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); color: var(--text); }
+.player::backdrop { background: #0a070be0; }
+.player-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.player h2 { font-size: 1.35rem; letter-spacing: -.035em; margin: 0; }
+.player video { display: block; width: 100%; height: min(68dvh, 620px); margin-block: .75rem; border-radius: 9px; background: #0c090c; }
+.video-fallback { font-size: .88rem; color: var(--accent); text-decoration: underline; }
+@media (max-width: 1000px) {
+  .wrap { width: calc(100% - 3.5rem); }
+  .hero-inner { min-height: auto; gap: 1.8rem; }
+  .stage { padding-right: 10%; }
+  .price-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 760px) {
+  html { scroll-padding-top: 7rem; }
+  .wrap { width: calc(100% - 2rem); }
+  .header-inner { display: grid; grid-template-columns: 1fr auto; padding-block: .65rem; gap: .6rem; }
+  .header-contact { grid-area: 1/2; min-height: 38px; padding: .35rem .7rem; }
+  nav { grid-area: 2/1/3/-1; gap: .8rem; font-size: .87rem; }
+  .hero-inner { grid-template-columns: 1fr; padding-block: 2.65rem; }
+  h1 { font-size: clamp(3.05rem, 11vw, 5.25rem); }
+  .studio { justify-self: start; }
+  .hero-reel { width: clamp(125px, 34vw, 172px); }
+  .stage { min-height: 250px; }
+  .section-head { align-items: start; flex-direction: column; }
+  .gallery { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .services { grid-template-columns: 1fr; }
+  .about { grid-template-columns: minmax(130px, 220px) 1fr; }
+  .contact-panel { align-items: start; flex-direction: column; }
+  .contact-actions { text-align: left; }
+}
+@media (max-width: 480px) {
+  .gallery { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem; }
+  .price-grid { grid-template-columns: 1fr; }
+  .pack-count { min-height: auto; }
+  .about { grid-template-columns: 1fr; }
+  .profile { max-width: 230px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+}
+  </style>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="header">
-    <div class="header-inner">
-      <a class="brand" href="#inicio" aria-label="Maximiliano Koch, inicio">MK<span>.</span></a>
-      <nav aria-label="Navegación principal"><a href="#inicio" aria-current="location">Inicio</a><a href="#trabajos">Trabajos</a><a href="#edicion">Servicios</a><a href="#precios">Paquetes</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></nav>
-      <span class="header-label">EDITOR DE VIDEO</span>
+    <div class="wrap header-inner">
+      <a class="brand" href="#inicio"><span class="monogram" aria-hidden="true">MK</span> Maximiliano Koch</a>
+      <nav aria-label="Navegación principal">
+        <a href="#trabajos">Trabajos</a><a href="#edicion">Servicios</a><a href="#precios">Paquetes</a><a href="#sobre-mi">Sobre mí</a>
+      </nav>
+      <a class="button header-contact" href="#contacto">Contacto</a>
     </div>
   </header>
   <main id="contenido">
     <section class="hero" id="inicio" aria-labelledby="hero-title">
-      <div class="eyebrow"><span>EDITOR DE VIDEO</span><span>CONTENIDO PARA REDES / MARCA PERSONAL</span></div>
-      <div class="hero-identity">
-      <h1 id="hero-title"><span>MAXIMILIANO</span><span>KOCH<span class="cursor" aria-hidden="true">_</span></span></h1>
-      <img class="profile-photo" src="trabajos/perfil.webp?v=2" alt="Maximiliano Koch trabajando en la edición de un video en su escritorio" width="640" height="640" fetchpriority="high">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Maxi Koch · Editor de video</p>
+          <h1 id="hero-title">Le doy ritmo<br>a <em>tus ideas.</em></h1>
+          <p class="hero-description">Edito videos para marcas y creadores. Convierto tus grabaciones, podcasts y streams en clips con ritmo y subtítulos, listos para redes.</p>
+          <div class="actions"><a class="button button-primary" href="#trabajos">Ver mis trabajos</a><a class="button" href="#contacto">Hablemos</a></div>
+          <ul class="platforms" aria-label="Formatos"><li>Reels</li><li>TikTok</li><li>YouTube Shorts</li></ul>
+        </div>
+        <figure class="studio">
+          <figcaption class="studio-bar"><span>Muestra destacada</span><span>Vertical · 9:16</span></figcaption>
+          <div class="stage">
+            <div class="stage-copy"><span class="label">Historia</span><strong>Unión Soviética</strong></div>
+            <a class="hero-reel" href="videos/union-sovietica.mp4" data-play aria-label="Reproducir Unión Soviética, muestra destacada" data-title="Unión Soviética">
+              <img src="trabajos/union-sovietica.jpg" width="270" height="480" alt="" fetchpriority="high">
+              <span class="play-icon" aria-hidden="true"></span>
+            </a>
+          </div>
+          <div class="timeline" aria-hidden="true">
+            <div class="ticks"></div>
+            <div class="track"><i></i><i></i><i></i><i></i></div>
+            <div class="track track-audio"><i></i><i></i><i></i></div>
+          </div>
+        </figure>
       </div>
-      <div class="hero-bottom">
-        <div class="dialogue"><span aria-hidden="true" class="star">*</span><p>Le doy ritmo a tus ideas.<br><span class="muted">Videos cortos, cortes y subtítulos<br class="desktop"> para contar una historia.</span></p></div>
-        <div class="hero-actions"><a class="button primary" href="#trabajos"><span aria-hidden="true" class="heart">♥</span>Ver mis trabajos</a><a class="button" href="#contacto">Hablemos</a></div>
-      </div>
-      <div class="hero-footer"><span>CORTES. RITMO. HISTORIAS.</span><a href="#trabajos">SEGUÍ EXPLORANDO <span aria-hidden="true">↓</span></a></div>
     </section>
-
     <section class="section" id="trabajos" aria-labelledby="work-title">
-      <div class="section-heading"><h2 id="work-title">MIS TRABAJOS A CLIENTES</h2><span>MI LADO CREATIVO</span></div>
-      <p class="section-intro">Ediciones para redes, marca personal y canales sin mostrar la cara.</p><p class="work-proof">9 videos editados · Mirá el resultado en cada trabajo.</p>
-      <div class="gallery">
-<article class="work-card"><video controls playsinline preload="none" poster="trabajos/video-11.jpg" aria-label="Reproducir muestra de edición: Contenido para redes · Finanzas"><source src="videos/video-11.mp4" type="video/mp4">Tu navegador no admite este video. <a href="videos/video-11.mp4">Abrir archivo MP4</a></video><div class="work-caption"><h3>Contenido para redes · Finanzas</h3></div><p class="video-error" hidden>No se pudo cargar el video. <a href="videos/video-11.mp4">Abrir el archivo</a></p></article>
-<article class="work-card"><video controls playsinline preload="none" poster="trabajos/video-18.jpg" aria-label="Reproducir muestra de edición: Contenido para redes · Motivación"><source src="videos/video-18.mp4" type="video/mp4">Tu navegador no admite este video. <a href="videos/video-18.mp4">Abrir archivo MP4</a></video><div class="work-caption"><h3>Contenido para redes · Motivación</h3></div><p class="video-error" hidden>No se pudo cargar el video. <a href="videos/video-18.mp4">Abrir el archivo</a></p></article>
-<article class="work-card"><video controls playsinline preload="none" poster="trabajos/video-22.jpg" aria-label="Reproducir muestra de edición: Contenido creativo"><source src="videos/video-22.mp4" type="video/mp4">Tu navegador no admite este video. <a href="videos/video-22.mp4">Abrir archivo MP4</a></video><div class="work-caption"><h3>Contenido creativo</h3></div><p class="video-error" hidden>No se pudo cargar el video. <a href="videos/video-22.mp4">Abrir el archivo</a></p></article>
-<article class="work-card"><video controls playsinline preload="none" poster="trabajos/video-9.jpg" aria-label="Reproducir muestra de edición: Contenido para redes · Historia familiar"><source src="videos/video-9.mp4" type="video/mp4">Tu navegador no admite este video. <a href="videos/video-9.mp4">Abrir archivo MP4</a></video><div class="work-caption"><h3>Contenido para redes · Historia familiar</h3></div><p class="video-error" hidden>No se pudo cargar el video. <a href="videos/video-9.mp4">Abrir el archivo</a></p></article>
-<article class="work-card"><video controls playsinline preload="none" poster="trabajos/video-26.jpg" aria-label="Reproducir muestra de edición: Contenido para redes · Mi auto"><source src="videos/video-26.mp4" type="video/mp4">Tu navegador no admite este video. <a href="videos/video-26.mp4">Abrir archivo MP4</a></video><div class="work-caption"><h3>Contenido para redes · Mi auto</h3></div><p class="video-error" hidden>No se pudo cargar el video. <a href="videos/video-26.mp4">Abrir el archivo</a></p></article>
+      <div class="wrap">
+        <div class="section-head"><div><p class="eyebrow">Portfolio</p><h2 id="work-title">Trabajos <em>seleccionados.</em></h2></div><p>Mirá nueve muestras de edición para redes, marca personal y canales sin mostrar la cara.</p></div>
+        <div class="gallery"><article class="work-card">
+  <a class="thumb" href="videos/video-11.mp4" data-play aria-label="Reproducir Finanzas">
+    <img src="trabajos/video-11.jpg" width="270" height="480" alt="" loading="lazy">
+    <span class="play-icon" aria-hidden="true"></span>
+  </a>
+  <div class="work-caption"><span class="label">Contenido para redes</span><h3>Finanzas</h3></div>
+</article>
+<article class="work-card">
+  <a class="thumb" href="videos/video-18.mp4" data-play aria-label="Reproducir Motivación">
+    <img src="trabajos/video-18.jpg" width="270" height="480" alt="" loading="lazy">
+    <span class="play-icon" aria-hidden="true"></span>
+  </a>
+  <div class="work-caption"><span class="label">Contenido para redes</span><h3>Motivación</h3></div>
+</article>
+<article class="work-card">
+  <a class="thumb" href="videos/video-22.mp4" data-play aria-label="Reproducir Contenido creativo">
+    <img src="trabajos/video-22.jpg" width="270" height="480" alt="" loading="lazy">
+    <span class="play-icon" aria-hidden="true"></span>
+  </a>
+  <div class="work-caption"><span class="label">Edición creativa</span><h3>Contenido creativo</h3></div>
+</article>
+<article class="work-card">
+  <a class="thumb" href="videos/video-9.mp4" data-play aria-label="Reproducir Historia familiar">
+    <img src="trabajos/video-9.jpg" width="270" height="480" alt="" loading="lazy">
+    <span class="play-icon" aria-hidden="true"></span>
+  </a>
+  <div class="work-caption"><span class="label">Contenido para redes</span><h3>Historia familiar</h3></div>
+</article>
+<article class="work-card">
+  <a class="thumb" href="videos/video-26.mp4" data-play aria-label="Reproducir Mi auto">
+    <img src="trabajos/video-26.jpg" width="270" height="480" alt="" loading="lazy">
+    <span class="play-icon" aria-hidden="true"></span>
+  </a>
+  <div class="work-caption"><span class="label">Contenido para redes</span><h3>Mi auto</h3></div>
+</article></div>
+        <details class="more-work">
+          <summary>Ver 4 trabajos más</summary>
+          <div class="gallery"><article class="work-card">
+  <a class="thumb" href="videos/union-sovietica.mp4" data-play aria-label="Reproducir Unión Soviética">
+    <img src="trabajos/union-sovietica.jpg" width="270" height="480" alt="" loading="lazy">
+    <span class="play-icon" aria-hidden="true"></span>
+  </a>
+  <div class="work-caption"><span class="label">Historia</span><h3>Unión Soviética</h3></div>
+</article>
+<article class="work-card">
+  <a class="thumb" href="videos/ramiro-cumbria.mp4" data-play aria-label="Reproducir Ramiro Cumbria">
+    <img src="trabajos/ramiro-cumbria.jpg" width="270" height="480" alt="" loading="lazy">
+    <span class="play-icon" aria-hidden="true"></span>
+  </a>
+  <div class="work-caption"><span class="label">Contenido para redes</span><h3>Ramiro Cumbria</h3></div>
+</article>
+<article class="work-card">
+  <a class="thumb" href="videos/llados.mp4" data-play aria-label="Reproducir Llados">
+    <img src="trabajos/llados.jpg" width="270" height="480" alt="" loading="lazy">
+    <span class="play-icon" aria-hidden="true"></span>
+  </a>
+  <div class="work-caption"><span class="label">Muestra creativa</span><h3>Llados</h3></div>
+</article>
+<article class="work-card">
+  <a class="thumb" href="videos/mrbeast.mp4" data-play aria-label="Reproducir MrBeast">
+    <img src="trabajos/mrbeast.jpg" width="270" height="480" alt="" loading="lazy">
+    <span class="play-icon" aria-hidden="true"></span>
+  </a>
+  <div class="work-caption"><span class="label">Muestra creativa</span><h3>MrBeast</h3></div>
+</article></div>
+          <p class="gallery-note">Llados y MrBeast son muestras creativas de edición.</p>
+        </details>
       </div>
-      <details class="more-work"><summary>Ver más trabajos <span>(4 videos)</span></summary><div class="gallery">
-<article class="work-card"><video controls playsinline preload="none" poster="trabajos/union-sovietica.jpg" aria-label="Reproducir muestra de edición: Unión Soviética"><source src="videos/union-sovietica.mp4" type="video/mp4">Tu navegador no admite este video. <a href="videos/union-sovietica.mp4">Abrir archivo MP4</a></video><div class="work-caption"><h3>Unión Soviética</h3></div><p class="video-error" hidden>No se pudo cargar el video. <a href="videos/union-sovietica.mp4">Abrir el archivo</a></p></article>
-<article class="work-card"><video controls playsinline preload="none" poster="trabajos/ramiro-cumbria.jpg" aria-label="Reproducir muestra de edición: Ramiro Cumbria"><source src="videos/ramiro-cumbria.mp4" type="video/mp4">Tu navegador no admite este video. <a href="videos/ramiro-cumbria.mp4">Abrir archivo MP4</a></video><div class="work-caption"><h3>Ramiro Cumbria</h3></div><p class="video-error" hidden>No se pudo cargar el video. <a href="videos/ramiro-cumbria.mp4">Abrir el archivo</a></p></article>
-<article class="work-card"><video controls playsinline preload="none" poster="trabajos/llados.jpg" aria-label="Reproducir muestra de edición: Llados"><source src="videos/llados.mp4" type="video/mp4">Tu navegador no admite este video. <a href="videos/llados.mp4">Abrir archivo MP4</a></video><div class="work-caption"><h3>Llados</h3></div><p class="video-error" hidden>No se pudo cargar el video. <a href="videos/llados.mp4">Abrir el archivo</a></p></article>
-<article class="work-card"><video controls playsinline preload="none" poster="trabajos/mrbeast.jpg" aria-label="Reproducir muestra de edición: MrBeast"><source src="videos/mrbeast.mp4" type="video/mp4">Tu navegador no admite este video. <a href="videos/mrbeast.mp4">Abrir archivo MP4</a></video><div class="work-caption"><h3>MrBeast</h3></div><p class="video-error" hidden>No se pudo cargar el video. <a href="videos/mrbeast.mp4">Abrir el archivo</a></p></article>
-      </div><p class="gallery-note">Las ediciones de Llados y MrBeast son ejemplos creativos de edición.</p></details>
-      <p class="gallery-note">Reproducí cada muestra para ver la edición completa, con audio.</p>
     </section>
-
     <section class="section" id="edicion" aria-labelledby="editing-title">
-      <div class="section-heading"><h2 id="editing-title">QUÉ PUEDO HACER</h2></div>
-      <p class="section-intro">De un video largo a un clip para redes, o de una idea a una pieza completa. Estos son mis servicios.</p>
-      <div class="editing-list">
-<article><span class="asterisk" aria-hidden="true">*</span><div><h3>VIDEOS CORTOS Y CLIPS</h3><p>Reels, TikTok, Shorts y contenido de marca personal. Convierto podcasts, streams y videos largos en clips con ritmo, formato vertical y subtítulos.</p></div><span class="service-tag">REDES</span></article>
-<article><span class="asterisk" aria-hidden="true">*</span><div><h3>CANALES FACELESS Y VIDEOS CON IA</h3><p>Videos sin mostrar la cara para canales de finanzas, historia o motivación. Guion, voz en off, recursos visuales y edición; también videos con IA para marcas, productos y tiendas online.</p></div><span class="service-tag">CANALES</span></article>
-<article><span class="asterisk" aria-hidden="true">*</span><div><h3>EXTRAS</h3><p>Doblaje y subtítulos en inglés o portugués, miniaturas y propuestas de títulos. Complementos para entregar tu contenido listo para publicar.</p></div><span class="service-tag">CONTENIDO</span></article>
-</div></section>
-
-<section class="section" id="precios" aria-labelledby="prices-title">
-<div class="section-heading"><h2 id="prices-title">PAQUETES DE VIDEOS CORTOS</h2></div>
-<p class="section-intro">Elegí cuántos videos necesitás por mes. Cuantos más pedís, menos pagás por cada uno.</p>
-<div class="price-grid"><article class="price-card"><h3>Video suelto</h3><p class="pack-count">1 video</p><p class="pack-price"><span>USD</span> 8</p><p class="pack-each">USD 8 por video</p><ul><li>Cortes y ritmo</li><li>Subtítulos</li><li>1 revisión</li><li>Primera entrega en 72 hs</li></ul><a class="button" href="https://wa.me/5493415453617?text=Hola%20Maxi%2C%20quiero%20pedir%201%20video%20suelto" target="_blank" rel="noopener noreferrer">Pedir 1 video</a></article>
-<article class="price-card"><h3>Inicio</h3><p class="pack-count">4 videos por mes</p><p class="pack-price"><span>USD</span> 28</p><p class="pack-each">USD 7 por video · Ahorrás 12,5%</p><ul><li>Cortes y ritmo</li><li>Subtítulos</li><li>1 revisión por video</li><li>Primera entrega en 72 hs</li></ul><a class="button" href="https://wa.me/5493415453617?text=Hola%20Maxi%2C%20quiero%20el%20paquete%20Inicio%20(4%20videos)" target="_blank" rel="noopener noreferrer">Elegir Inicio</a></article>
-<article class="price-card"><h3>Crecimiento</h3><p class="pack-count">8 videos por mes</p><p class="pack-price"><span>USD</span> 48</p><p class="pack-each">USD 6 por video · Ahorrás 25%</p><ul><li>Todo lo de Inicio</li><li>2 revisiones por video</li><li>Miniatura incluida en cada video</li><li>Primera entrega en 48 hs</li></ul><a class="button primary" href="https://wa.me/5493415453617?text=Hola%20Maxi%2C%20quiero%20el%20paquete%20Crecimiento%20(8%20videos)" target="_blank" rel="noopener noreferrer">Elegir Crecimiento</a></article>
-<article class="price-card"><h3>Pro</h3><p class="pack-count">12 videos por mes + 1 de regalo</p><p class="pack-price"><span>USD</span> 60</p><p class="pack-each">USD 5 por video del pack · Ahorrás 37,5%</p><ul><li>Todo lo de Crecimiento</li><li>1 video extra de regalo</li><li>Prioridad de entrega</li><li>Clip de 15 segundos para historias</li></ul><a class="button" href="https://wa.me/5493415453617?text=Hola%20Maxi%2C%20quiero%20el%20paquete%20Pro%20(12%20videos%20%2B%201%20de%20regalo)" target="_blank" rel="noopener noreferrer">Elegir Pro</a></article></div>
-<div class="price-notes"><p><strong>Qué incluyen:</strong> edición de videos de hasta 60 segundos con el material que me envíes. Guion, voz en off, generación de recursos y selección de clips de videos largos se cotizan según el proyecto.</p><p><strong>Entrega:</strong> 48 o 72 hs por video, según el paquete, desde que recibo el material completo y acordamos el estilo. El calendario del pack se coordina por WhatsApp.</p><p><strong>Pago:</strong> 50% para empezar y 50% al recibir los videos. Los paquetes se usan dentro de los 30 días. Si pagás en pesos, acordamos la cotización antes de empezar.</p></div>
-<details class="revision-info" open><summary>¿Qué significa una revisión?</summary><p>Es una ronda de ajustes después de recibir la primera versión del video. Podés pedir cambios de música, cortes, textos, subtítulos o colores, manteniendo la idea que acordamos.</p><p>Mandame todos los cambios juntos en una lista: esa lista cuenta como una revisión. Cambiar todo el concepto, sumar material nuevo o pedir más rondas que las incluidas se cotiza aparte.</p></details>
-</section>
-    <section class="section" id="sobre-mi" aria-labelledby="about-title">
-      <div class="section-heading"><h2 id="about-title">SOBRE MÍ</h2></div>
-      <div class="about-grid"><div class="bio"><p>Soy Maximiliano Koch, editor de video. Trabajo con videos cortos para redes y contenido de marca personal.</p><p class="muted">Uso CapCut para trabajar los cortes, los subtítulos y el ritmo de cada pieza. Me gusta combinar el lado creativo con las herramientas digitales para dar forma a cada idea.</p><p>Trabajo con comunicación directa y ajustes claros para que el resultado acompañe tu idea. Según el paquete, la primera entrega de cada video se realiza en 48 o 72 horas desde que recibo el material completo y acordamos el estilo.</p></div><aside class="toolbox" aria-labelledby="toolbox-title"><h3 id="toolbox-title">MI ENFOQUE</h3><div><span>Herramienta</span><strong>CapCut</strong></div><div><span>Formato</span><strong>Videos cortos</strong></div><div><span>Edición</span><strong>Cortes y subtítulos</strong></div><div><span>Recursos</span><strong>Recursos visuales</strong></div></aside></div>
+      <div class="wrap">
+        <div class="section-head"><div><p class="eyebrow">Servicios</p><h2 id="editing-title">Qué puedo <em>editar.</em></h2></div></div>
+        <div class="services">
+          <article class="service"><span class="service-icon icon-cut" aria-hidden="true"></span><h3>Videos cortos y clips</h3><p>Reels, TikToks y Shorts para tu marca personal. Selecciono y edito momentos de podcasts, streams y otros videos largos.</p></article>
+          <article class="service"><span class="service-icon icon-frames" aria-hidden="true"></span><h3>Canales faceless y videos con IA</h3><p>Guion, voz en off, recursos visuales y edición para canales sin mostrar la cara. También creo videos con IA para marcas, productos y tiendas online.</p></article>
+          <article class="service"><span class="service-icon icon-captions" aria-hidden="true"></span><h3>Extras para publicar</h3><p>Doblaje y subtítulos en inglés o portugués, miniaturas y propuestas de títulos.</p></article>
+        </div>
+      </div>
     </section>
+    <section class="section" id="precios" aria-labelledby="prices-title">
+      <div class="wrap">
+        <div class="section-head"><div><p class="eyebrow">Paquetes</p><h2 id="prices-title">Edición de <em>videos cortos.</em></h2></div><p>Pedí un video suelto o elegí un paquete mensual según cuántos videos necesites.</p></div>
+        <div class="price-grid"><article class="price-card"><h3>Video suelto</h3><p class="pack-count">1 video</p><p class="pack-price"><span>USD</span> 8</p><p class="pack-each">USD 8 por video</p><ul><li>Cortes y ritmo</li><li>Subtítulos</li><li>1 revisión</li><li>Primera entrega en 72 hs</li></ul><a class="button" href="https://wa.me/5493415453617?text=Hola%20Maxi%2C%20quiero%20pedir%201%20video%20suelto" target="_blank" rel="noopener noreferrer">Pedir 1 video</a></article>
+<article class="price-card"><h3>Inicio</h3><p class="pack-count">4 videos por mes</p><p class="pack-price"><span>USD</span> 28</p><p class="pack-each">USD 7 por video · Ahorrás 12,5%</p><ul><li>Cortes y ritmo</li><li>Subtítulos</li><li>1 revisión por video</li><li>Primera entrega en 72 hs</li></ul><a class="button" href="https://wa.me/5493415453617?text=Hola%20Maxi%2C%20quiero%20el%20paquete%20Inicio%20(4%20videos)" target="_blank" rel="noopener noreferrer">Elegir Inicio</a></article>
+<article class="price-card"><h3>Crecimiento</h3><p class="pack-count">8 videos por mes</p><p class="pack-price"><span>USD</span> 48</p><p class="pack-each">USD 6 por video · Ahorrás 25%</p><ul><li>Cortes, ritmo y subtítulos</li><li>2 revisiones por video</li><li>Miniatura incluida en cada video</li><li>Primera entrega en 48 hs</li></ul><a class="button button-primary" href="https://wa.me/5493415453617?text=Hola%20Maxi%2C%20quiero%20el%20paquete%20Crecimiento%20(8%20videos)" target="_blank" rel="noopener noreferrer">Elegir Crecimiento</a></article>
+<article class="price-card"><h3>Pro</h3><p class="pack-count">12 videos por mes + 1 de regalo</p><p class="pack-price"><span>USD</span> 60</p><p class="pack-each">USD 5 por video del pack · Ahorrás 37,5%</p><ul><li>Cortes, ritmo y subtítulos</li><li>2 revisiones y miniatura por video</li><li>1 video extra de regalo</li><li>Primera entrega en 48 hs y prioridad</li><li>Clip de 15 segundos para historias</li></ul><a class="button" href="https://wa.me/5493415453617?text=Hola%20Maxi%2C%20quiero%20el%20paquete%20Pro%20(12%20videos%20%2B%201%20de%20regalo)" target="_blank" rel="noopener noreferrer">Elegir Pro</a></article></div>
 
+        <details class="terms"><summary>Condiciones y revisiones</summary><div class="terms-inner"><div class="price-notes"><p><strong>Qué incluyen:</strong> edición de videos de hasta 60 segundos con el material que me envíes. Guion, voz en off, generación de recursos y selección de clips de videos largos se cotizan según el proyecto.</p><p><strong>Entrega:</strong> 48 o 72 hs por video, según el paquete, desde que recibo el material completo y acordamos el estilo. El calendario del pack se coordina por WhatsApp.</p><p><strong>Pago:</strong> 50% para empezar y 50% al recibir los videos. Los paquetes se usan dentro de los 30 días. Si pagás en pesos, acordamos la cotización antes de empezar.</p></div>
+<details class="revision-info" open><summary>¿Qué significa una revisión?</summary><p>Es una ronda de ajustes después de recibir la primera versión del video. Podés pedir cambios de música, cortes, textos, subtítulos o colores, manteniendo la idea que acordamos.</p><p>Mandame todos los cambios juntos en una lista: esa lista cuenta como una revisión. Cambiar todo el concepto, sumar material nuevo o pedir más rondas que las incluidas se cotiza aparte.</p></details>
+</div></details>
+      </div>
+    </section>
+    <section class="section" id="sobre-mi" aria-labelledby="about-title">
+      <div class="wrap about">
+        <img class="profile" src="trabajos/perfil.webp?v=2" alt="Maximiliano Koch editando un video en su escritorio" width="640" height="640" loading="lazy">
+        <div>
+          <p class="eyebrow">Sobre mí</p>
+          <h2 id="about-title">Soy <em>Maximiliano Koch.</em></h2>
+          <p>Edito videos cortos para redes y marcas personales. Trabajo en CapCut y me enfoco en el ritmo de los cortes, la claridad de los subtítulos y el uso de recursos visuales para acompañar cada historia.</p>
+          <p>Antes de editar, acordamos el estilo y la entrega. Cuando recibís la primera versión, me pasás tus ajustes para que el video quede como lo imaginaste.</p>
+        </div>
+      </div>
+    </section>
     <section class="section contact" id="contacto" aria-labelledby="contact-title">
-      <div class="section-heading"><h2 id="contact-title">CONTACTO</h2></div>
-      <div class="contact-box"><div><p class="contact-kicker">TU PRÓXIMO VIDEO</p><h3>¿Hablamos?</h3><p class="muted">Contame qué contenido querés editar<br class="desktop"> y qué tenés en mente.</p><a class="email" href="mailto:maxikoch40@gmail.com">maxikoch40@gmail.com</a></div><div class="contact-actions"><a class="button primary" href="https://wa.me/5493415453617" target="_blank" rel="noopener noreferrer"><span aria-hidden="true" class="heart">♥</span>Hablemos por WhatsApp</a><button class="button" type="button" id="copy-email">Copiar email</button><p id="copy-status" role="status" aria-live="polite"></p></div></div>
-      <div class="social"><a href="https://wa.me/5493415453617" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp: +54 9 341 545 3617">WhatsApp <span>+54 9 341 545 3617</span></a><a href="#inicio">Volver al inicio <span aria-hidden="true">↑</span></a></div>
+      <div class="wrap contact-panel">
+        <div><p class="eyebrow">Contacto</p><h2 id="contact-title">¿Qué querés <em>editar?</em></h2><p>Contame qué tenés grabado, dónde lo querés publicar y qué estilo tenés en mente.</p></div>
+        <div class="contact-actions"><a class="button button-primary" href="https://wa.me/5493415453617" target="_blank" rel="noopener noreferrer">Escribime por WhatsApp</a><a class="email" href="mailto:maxikoch40@gmail.com">maxikoch40@gmail.com</a></div>
+      </div>
     </section>
   </main>
-  <a class="whatsapp-fixed" href="https://wa.me/5493415453617" target="_blank" rel="noopener noreferrer" aria-label="Contactar a Maximiliano por WhatsApp"><span aria-hidden="true">♥</span> WhatsApp</a>
-  <footer><span>© 2026 Maximiliano Koch</span><span>EDITOR DE VIDEO · CONTENIDO PARA REDES</span><span class="heart" aria-hidden="true">♥</span></footer>
+  <footer class="wrap footer"><span>Maximiliano Koch · Editor de video</span><a href="#inicio">Volver al inicio</a></footer>
+  <dialog class="player" aria-labelledby="player-title">
+    <div class="player-header"><h2 id="player-title">Muestra de edición</h2><form method="dialog"><button class="button" aria-label="Cerrar video">Cerrar</button></form></div>
+    <video controls playsinline preload="none"></video>
+    <a class="video-fallback" href="">Abrir archivo MP4</a>
+  </dialog>
+  <script>
+const player = document.querySelector(".player");
+const video = player.querySelector("video");
+const fallback = player.querySelector(".video-fallback");
+const title = player.querySelector("h2");
+
+if (typeof player.showModal === "function") {
+  for (const link of document.querySelectorAll("[data-play]")) {
+    link.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+
+      const image = link.querySelector("img");
+      title.textContent = link.dataset.title || link.closest("article").querySelector("h3").textContent;
+      video.setAttribute("aria-label", title.textContent);
+      video.poster = image.src;
+      fallback.href = link.href;
+      fallback.textContent = "Abrir archivo MP4";
+      video.src = link.href;
+      player.showModal();
+      video.play().catch(() => {});
+    });
+  }
+
+  video.addEventListener("error", () => {
+    if (player.open) fallback.textContent = "No se pudo reproducir. Abrir archivo MP4";
+  });
+  player.addEventListener("close", () => {
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+  });
+}
+  </script>
 </body>
 </html>
