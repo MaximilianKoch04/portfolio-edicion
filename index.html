@@ -114,6 +114,14 @@ summary { width: fit-content; cursor: pointer; font-weight: 700; padding: .7rem 
 .price-card li + li { margin-top: .2rem; }
 .price-card li::marker { color: var(--accent); }
 .price-card .button { margin-top: auto; }
+.local-prices { width: min(100%, 30rem); margin-top: 1rem; padding: .75rem; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); }
+.local-prices table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.local-prices caption { padding: 0 .35rem .35rem; color: var(--accent); font-weight: 700; text-align: left; }
+.local-prices th, .local-prices td { padding: .35rem; text-align: left; }
+.local-prices thead th { color: var(--muted); }
+.local-prices tbody th { font-weight: 500; }
+.local-prices tbody tr { border-top: 1px solid var(--border); }
+.local-prices tr > :nth-child(n+2) { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .terms-inner { max-width: 54rem; color: var(--muted); padding-bottom: .5rem; }
 .terms-inner p + p { margin-top: .5rem; }
 .terms-inner strong { color: var(--text); }
@@ -331,6 +339,20 @@ summary { width: fit-content; cursor: pointer; font-weight: 700; padding: .7rem 
 <article class="price-card"><h3>Crecimiento</h3><p class="pack-count">Paquete de 8 videos</p><p class="pack-price"><span>USD</span> 48</p><p class="pack-each">USD 6 por video · Ahorrás 25%</p><ul><li>Cortes, ritmo y subtítulos</li><li>2 revisiones por video</li><li>Miniatura incluida en cada video</li><li>Primera entrega en 48 hs</li></ul><a class="button button-primary" href="https://wa.me/5493415453617?text=Hola%20Maxi%2C%20quiero%20el%20paquete%20Crecimiento%20(8%20videos)" target="_blank" rel="noopener noreferrer">Elegir Crecimiento</a></article>
 <article class="price-card"><h3>Pro</h3><p class="pack-count">Paquete de 12 videos + 1 de regalo</p><p class="pack-price"><span>USD</span> 60</p><p class="pack-each">USD 5 por video del pack · Ahorrás 37,5%</p><ul><li>Cortes, ritmo y subtítulos</li><li>2 revisiones y miniatura por video</li><li>1 video extra de regalo</li><li>Primera entrega en 48 hs y prioridad</li><li>Clip de 15 segundos para historias</li></ul><a class="button" href="https://wa.me/5493415453617?text=Hola%20Maxi%2C%20quiero%20el%20paquete%20Pro%20(12%20videos%20%2B%201%20de%20regalo)" target="_blank" rel="noopener noreferrer">Elegir Pro</a></article></div>
 
+        <div class="local-prices">
+          <table>
+            <caption>Precios para Argentina</caption>
+            <thead>
+              <tr><th scope="col">Servicio</th><th scope="col">USD</th><th scope="col">ARS aprox.</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Video suelto</th><td>8</td><td>$12.600</td></tr>
+              <tr><th scope="row">Pack Inicio (4 videos)</th><td>28</td><td>$44.000</td></tr>
+              <tr><th scope="row">Pack Crecimiento (8 videos)</th><td>48</td><td>$75.500</td></tr>
+              <tr><th scope="row">Pack Pro (12+1 videos)</th><td>60</td><td>$94.500</td></tr>
+            </tbody>
+          </table>
+        </div>
         <details class="terms"><summary>Condiciones y revisiones</summary><div class="terms-inner"><div class="price-notes"><p><strong>Qué incluyen:</strong> edición de videos de hasta 60 segundos con el material que me envíes. Guion, voz en off, generación de recursos y selección de clips de videos largos se cotizan según el proyecto.</p><p><strong>Entrega:</strong> 24 o 48 hs por video, según el paquete, desde que recibo el material completo y acordamos el estilo. El calendario del pack se coordina por WhatsApp.</p><p><strong>Pago:</strong> 50% para empezar y 50% al recibir los videos. Los paquetes se usan dentro de los 30 días. Si pagás en pesos, acordamos la cotización antes de empezar.</p></div>
 <details class="revision-info" open><summary>¿Qué significa una revisión?</summary><p>Es una ronda de ajustes después de recibir la primera versión del video. Podés pedir cambios de música, cortes, textos, subtítulos o colores, manteniendo la idea que acordamos.</p><p>Mandame todos los cambios juntos en una lista: esa lista cuenta como una revisión. Cambiar todo el concepto, sumar material nuevo o pedir más rondas que las incluidas se cotiza aparte.</p></details>
 </div></details>
