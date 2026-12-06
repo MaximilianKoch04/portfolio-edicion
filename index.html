@@ -23,8 +23,8 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.6 "DM Sans", system-ui, sans-serif; }
-h1, h2, h3, strong { font-family: Manrope, system-ui, sans-serif; }
-h1, h2, h3, p, figure, ul { margin: 0; }
+h1, h2, h3, h4, strong { font-family: Manrope, system-ui, sans-serif; }
+h1, h2, h3, h4, p, figure, ul { margin: 0; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; }
 em { color: var(--accent); font-style: normal; }
@@ -87,11 +87,13 @@ h3 { font-size: 1.2rem; line-height: 1.25; letter-spacing: -.035em; }
 .thumb .play-icon { width: 42px; }
 .work-caption { padding: .85rem; }
 .work-caption .label { font-size: .72rem; letter-spacing: .025em; }
-.work-caption h3 { margin-top: .35rem; font-size: 1.06rem; }
+.work-caption h4 { font-size: 1.06rem; line-height: 1.25; letter-spacing: -.025em; }
+.work-caption .label + h4 { margin-top: .35rem; }
+.work-nav { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 2rem; }
+.work-group + .work-group { margin-top: 2.5rem; }
+.work-group h3 { margin-bottom: .85rem; font-size: clamp(1.35rem, 3vw, 1.85rem); }
 details { margin-top: 1rem; }
 summary { width: fit-content; cursor: pointer; font-weight: 700; padding: .7rem 0; color: var(--accent); }
-.more-work .gallery { margin-top: .75rem; }
-.gallery-note { margin-top: .7rem; color: var(--muted); }
 #edicion { background: #171417; }
 .services, .price-grid { display: grid; gap: .9rem; grid-template-columns: repeat(3, minmax(0,1fr)); }
 .service { padding: 1.4rem; }
@@ -204,74 +206,125 @@ summary { width: fit-content; cursor: pointer; font-weight: 700; padding: .7rem 
     </section>
     <section class="section" id="trabajos" aria-labelledby="work-title">
       <div class="wrap">
-        <div class="section-head"><div><p class="eyebrow">Portfolio</p><h2 id="work-title">Trabajos <em>seleccionados.</em></h2></div><p>Mirá nueve muestras de edición para redes, marca personal y canales sin mostrar la cara.</p></div>
-        <div class="gallery"><article class="work-card">
-  <a class="thumb" href="videos/video-11.mp4" data-play aria-label="Reproducir Finanzas">
-    <img src="trabajos/video-11.jpg" width="270" height="480" alt="" loading="lazy">
-    <span class="play-icon" aria-hidden="true"></span>
-  </a>
-  <div class="work-caption"><span class="label">Contenido para redes</span><h3>Finanzas</h3></div>
-</article>
-<article class="work-card">
-  <a class="thumb" href="videos/video-18.mp4" data-play aria-label="Reproducir Motivación">
-    <img src="trabajos/video-18.jpg" width="270" height="480" alt="" loading="lazy">
-    <span class="play-icon" aria-hidden="true"></span>
-  </a>
-  <div class="work-caption"><span class="label">Contenido para redes</span><h3>Motivación</h3></div>
-</article>
-<article class="work-card">
-  <a class="thumb" href="videos/video-22.mp4" data-play aria-label="Reproducir Contenido creativo">
-    <img src="trabajos/video-22.jpg" width="270" height="480" alt="" loading="lazy">
-    <span class="play-icon" aria-hidden="true"></span>
-  </a>
-  <div class="work-caption"><span class="label">Edición creativa</span><h3>Contenido creativo</h3></div>
-</article>
-<article class="work-card">
-  <a class="thumb" href="videos/video-9.mp4" data-play aria-label="Reproducir Historia familiar">
-    <img src="trabajos/video-9.jpg" width="270" height="480" alt="" loading="lazy">
-    <span class="play-icon" aria-hidden="true"></span>
-  </a>
-  <div class="work-caption"><span class="label">Contenido para redes</span><h3>Historia familiar</h3></div>
-</article>
-<article class="work-card">
-  <a class="thumb" href="videos/video-26.mp4" data-play aria-label="Reproducir Mi auto">
-    <img src="trabajos/video-26.jpg" width="270" height="480" alt="" loading="lazy">
-    <span class="play-icon" aria-hidden="true"></span>
-  </a>
-  <div class="work-caption"><span class="label">Contenido para redes</span><h3>Mi auto</h3></div>
-</article></div>
-        <details class="more-work">
-          <summary>Ver 4 trabajos más</summary>
-          <div class="gallery"><article class="work-card">
-  <a class="thumb" href="videos/union-sovietica.mp4" data-play aria-label="Reproducir Unión Soviética">
-    <img src="trabajos/union-sovietica.jpg" width="270" height="480" alt="" loading="lazy">
-    <span class="play-icon" aria-hidden="true"></span>
-  </a>
-  <div class="work-caption"><span class="label">Historia</span><h3>Unión Soviética</h3></div>
-</article>
-<article class="work-card">
-  <a class="thumb" href="videos/ramiro-cumbria.mp4" data-play aria-label="Reproducir Ramiro Cumbria">
-    <img src="trabajos/ramiro-cumbria.jpg" width="270" height="480" alt="" loading="lazy">
-    <span class="play-icon" aria-hidden="true"></span>
-  </a>
-  <div class="work-caption"><span class="label">Contenido para redes</span><h3>Ramiro Cumbria</h3></div>
-</article>
-<article class="work-card">
-  <a class="thumb" href="videos/llados.mp4" data-play aria-label="Reproducir Llados">
-    <img src="trabajos/llados.jpg" width="270" height="480" alt="" loading="lazy">
-    <span class="play-icon" aria-hidden="true"></span>
-  </a>
-  <div class="work-caption"><span class="label">Muestra creativa</span><h3>Llados</h3></div>
-</article>
-<article class="work-card">
-  <a class="thumb" href="videos/mrbeast.mp4" data-play aria-label="Reproducir MrBeast">
-    <img src="trabajos/mrbeast.jpg" width="270" height="480" alt="" loading="lazy">
-    <span class="play-icon" aria-hidden="true"></span>
-  </a>
-  <div class="work-caption"><span class="label">Muestra creativa</span><h3>MrBeast</h3></div>
-</article></div>
-          <p class="gallery-note">Llados y MrBeast son muestras creativas de edición.</p>
-        </details>
+        <div class="section-head"><h2 id="work-title">Trabajos <em>Clientes</em></h2></div>
+        <nav class="work-nav" aria-label="Categorías de trabajos">
+          <a class="button" href="#marca-personal">Marca Personal</a>
+          <a class="button" href="#contenido-ia">Contenido IA</a>
+          <a class="button" href="#particulares">Particulares</a>
+        </nav>
+        <section class="work-group" id="marca-personal" aria-labelledby="marca-personal-title">
+          <h3 id="marca-personal-title">Marca Personal</h3>
+          <div class="gallery">
+            <article class="work-card">
+              <a class="thumb" href="videos/ramiro-cumbria.mp4" data-play aria-label="Reproducir Ramiro Cumbria">
+                <img src="trabajos/ramiro-cumbria.jpg" width="270" height="480" alt="" loading="lazy">
+                <span class="play-icon" aria-hidden="true"></span>
+              </a>
+              <div class="work-caption"><span class="label">Contenido para redes</span><h4>Ramiro Cumbria</h4></div>
+            </article>
+            <article class="work-card">
+              <a class="thumb" href="videos/video-11.mp4" data-play aria-label="Reproducir Finanzas">
+                <img src="trabajos/video-11.jpg" width="270" height="480" alt="" loading="lazy">
+                <span class="play-icon" aria-hidden="true"></span>
+              </a>
+              <div class="work-caption"><span class="label">Contenido para redes</span><h4>Finanzas</h4></div>
+            </article>
+            <article class="work-card">
+              <a class="thumb" href="videos/video-18.mp4" data-play aria-label="Reproducir Motivación">
+                <img src="trabajos/video-18.jpg" width="270" height="480" alt="" loading="lazy">
+                <span class="play-icon" aria-hidden="true"></span>
+              </a>
+              <div class="work-caption"><span class="label">Contenido para redes</span><h4>Motivación</h4></div>
+            </article>
+            <article class="work-card">
+              <a class="thumb" href="videos/llados.mp4" data-play aria-label="Reproducir Llados">
+                <img src="trabajos/llados.jpg" width="270" height="480" alt="" loading="lazy">
+                <span class="play-icon" aria-hidden="true"></span>
+              </a>
+              <div class="work-caption"><span class="label">Muestra creativa</span><h4>Llados</h4></div>
+            </article>
+            <article class="work-card">
+              <a class="thumb" href="videos/mrbeast.mp4" data-play aria-label="Reproducir MrBeast">
+                <img src="trabajos/mrbeast.jpg" width="270" height="480" alt="" loading="lazy">
+                <span class="play-icon" aria-hidden="true"></span>
+              </a>
+              <div class="work-caption"><span class="label">Muestra creativa</span><h4>MrBeast</h4></div>
+            </article>
+          </div>
+        </section>
+        <section class="work-group" id="contenido-ia" aria-labelledby="contenido-ia-title">
+          <h3 id="contenido-ia-title">Contenido IA</h3>
+          <div class="gallery">
+            <article class="work-card">
+              <a class="thumb" href="videos/historia-de-coca-cola.mp4" data-play aria-label="Reproducir ¿Y si Josh solo bebiera Coca-Cola?">
+                <img src="trabajos/historia-de-coca-cola.jpg" width="540" height="960" alt="" loading="lazy">
+                <span class="play-icon" aria-hidden="true"></span>
+              </a>
+              <div class="work-caption"><h4>¿Y si Josh solo bebiera Coca-Cola?</h4></div>
+            </article>
+            <article class="work-card">
+              <a class="thumb" href="videos/mosquitos.mp4" data-play aria-label="Reproducir ¿Qué pasaría si desaparecieran todos los mosquitos?">
+                <img src="trabajos/mosquitos.jpg" width="540" height="960" alt="" loading="lazy">
+                <span class="play-icon" aria-hidden="true"></span>
+              </a>
+              <div class="work-caption"><h4>¿Qué pasaría si desaparecieran todos los mosquitos?</h4></div>
+            </article>
+          </div>
+        </section>
+        <section class="work-group" id="particulares" aria-labelledby="particulares-title">
+          <h3 id="particulares-title">Particulares</h3>
+          <div class="gallery">
+            <article class="work-card">
+              <a class="thumb" href="videos/claude-edita-mi-reel.mp4" data-play aria-label="Reproducir Claude edita mi reel">
+                <img src="trabajos/claude-edita-mi-reel.jpg" width="540" height="960" alt="" loading="lazy">
+                <span class="play-icon" aria-hidden="true"></span>
+              </a>
+              <div class="work-caption"><h4>Claude edita mi reel</h4></div>
+            </article>
+            <article class="work-card">
+              <a class="thumb" href="videos/mi-tarde-de-estudio.mp4" data-play aria-label="Reproducir Mi tarde de estudio">
+                <img src="trabajos/mi-tarde-de-estudio.jpg" width="540" height="960" alt="" loading="lazy">
+                <span class="play-icon" aria-hidden="true"></span>
+              </a>
+              <div class="work-caption"><h4>Mi tarde de estudio</h4></div>
+            </article>
+            <article class="work-card">
+              <a class="thumb" href="videos/rutina-de-pecho.mp4" data-play aria-label="Reproducir Rutina de pecho">
+                <img src="trabajos/rutina-de-pecho.jpg" width="540" height="960" alt="" loading="lazy">
+                <span class="play-icon" aria-hidden="true"></span>
+              </a>
+              <div class="work-caption"><h4>Rutina de pecho</h4></div>
+            </article>
+            <article class="work-card">
+              <a class="thumb" href="videos/video-9.mp4" data-play aria-label="Reproducir Historia familiar">
+                <img src="trabajos/video-9.jpg" width="270" height="480" alt="" loading="lazy">
+                <span class="play-icon" aria-hidden="true"></span>
+              </a>
+              <div class="work-caption"><span class="label">Contenido para redes</span><h4>Historia familiar</h4></div>
+            </article>
+            <article class="work-card">
+              <a class="thumb" href="videos/video-26.mp4" data-play aria-label="Reproducir Mi auto">
+                <img src="trabajos/video-26.jpg" width="270" height="480" alt="" loading="lazy">
+                <span class="play-icon" aria-hidden="true"></span>
+              </a>
+              <div class="work-caption"><span class="label">Contenido para redes</span><h4>Mi auto</h4></div>
+            </article>
+            <article class="work-card">
+              <a class="thumb" href="videos/video-22.mp4" data-play aria-label="Reproducir Contenido creativo">
+                <img src="trabajos/video-22.jpg" width="270" height="480" alt="" loading="lazy">
+                <span class="play-icon" aria-hidden="true"></span>
+              </a>
+              <div class="work-caption"><span class="label">Edición creativa</span><h4>Contenido creativo</h4></div>
+            </article>
+            <article class="work-card">
+              <a class="thumb" href="videos/union-sovietica.mp4" data-play aria-label="Reproducir Unión Soviética">
+                <img src="trabajos/union-sovietica.jpg" width="270" height="480" alt="" loading="lazy">
+                <span class="play-icon" aria-hidden="true"></span>
+              </a>
+              <div class="work-caption"><span class="label">Historia</span><h4>Unión Soviética</h4></div>
+            </article>
+          </div>
+        </section>
       </div>
     </section>
     <section class="section" id="edicion" aria-labelledby="editing-title">
@@ -334,7 +387,7 @@ if (typeof player.showModal === "function") {
       event.preventDefault();
 
       const image = link.querySelector("img");
-      title.textContent = link.dataset.title || link.closest("article").querySelector("h3").textContent;
+      title.textContent = link.dataset.title || link.closest("article").querySelector("h4").textContent;
       video.setAttribute("aria-label", title.textContent);
       video.poster = image.src;
       fallback.href = link.href;
