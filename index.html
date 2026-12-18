@@ -87,6 +87,7 @@ h3 { font-size: 1.2rem; line-height: 1.25; letter-spacing: -.035em; }
 .work-card, .service, .price-card { overflow: hidden; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); }
 .thumb { aspect-ratio: 9/14; }
 .work-card-horizontal { max-width: 38rem; }
+.horizontal-gallery { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
 .work-card-horizontal .thumb { aspect-ratio: 16/9; }
 .player.player-horizontal { width: min(960px, calc(100% - 1.5rem)); }
 .player.player-horizontal video { height: auto; aspect-ratio: 16/9; max-height: 68dvh; }
@@ -342,6 +343,7 @@ summary { width: fit-content; cursor: pointer; font-weight: 700; padding: .7rem 
         </section>
         <section class="work-group" id="videos-largos" aria-labelledby="videos-largos-title">
           <h3 id="videos-largos-title">Videos largos horizontales</h3>
+          <div class="horizontal-gallery">
           <article class="work-card work-card-horizontal">
             <a class="thumb" href="videos/free-fire-30s.mp4" data-play aria-label="Reproducir los primeros 30 segundos de La cuenta de mi papá en Free Fire">
               <img src="trabajos/free-fire-30s.jpg" width="640" height="360" alt="" loading="lazy">
@@ -349,6 +351,14 @@ summary { width: fit-content; cursor: pointer; font-weight: 700; padding: .7rem 
             </a>
             <div class="work-caption"><p class="label">Primeros 30 segundos</p><h4>La cuenta de mi papá en Free Fire</h4></div>
           </article>
+          <article class="work-card work-card-horizontal">
+            <a class="thumb" href="videos/compro-cuenta-free-fire.mp4" data-play aria-label="Reproducir Compro una cuenta de Free Fire sin saber lo que tenía">
+              <img src="trabajos/compro-cuenta-free-fire.jpg" width="640" height="360" alt="" loading="lazy">
+              <span class="play-icon" aria-hidden="true"></span>
+            </a>
+            <div class="work-caption"><p class="label">Primeros 30 segundos</p><h4>Compro una cuenta de Free Fire sin saber lo que tenía</h4></div>
+          </article>
+          </div>
         </section>
       </div>
     </section>
